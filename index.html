@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>Gyaano — Competitive Exam Preparation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="authView" class="auth-shell">
+    <section class="auth-hero">
+      <div class="brand"><span class="brand-mark">G</span><span>Gyaano</span></div>
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR EXAM. YOUR PACE.</span>
+        <h1>Prepare smarter.<br><em>Achieve more.</em></h1>
+        <p>Practice for ADRE, RRB, SSC, Banking and other competitive exams in one place.</p>
+        <div class="hero-points"><span>✓ Timed mock tests</span><span>✓ Performance tracking</span><span>✓ Daily learning</span></div>
+      </div>
+      <div class="hero-foot">A focused space for your next opportunity.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand brand"><span class="brand-mark">G</span><span>Gyaano</span></div>
+        <div class="tabs"><button class="tab active" data-tab="signup">Create account</button><button class="tab" data-tab="login">Log in</button></div>
+        <div id="signupForm">
+          <h2>Create your account</h2><p class="muted">Start your preparation journey.</p>
+          <label>Full name<input id="name" autocomplete="name" placeholder="Enter your full name"></label>
+          <label>Mobile number or email<input id="identity" autocomplete="username" placeholder="name@example.com or mobile number"></label>
+          <label>Create password<input id="password" type="password" autocomplete="new-password" placeholder="At least 6 characters"></label>
+          <label>Interested course<select id="course"><option>ADRE</option><option>RRB</option><option>SSC</option><option>Banking</option><option>UPSC</option><option>State Government Exams</option><option>Other Government Exams</option></select></label>
+          <button id="signupBtn" class="primary full">Create account <span>→</span></button>
+          <p class="tiny">Demo mode: account data stays in this browser. Connect Supabase before public launch.</p>
+        </div>
+        <div id="loginForm" class="hidden">
+          <h2>Welcome back</h2><p class="muted">Continue where you left off.</p>
+          <label>Email or mobile<input id="loginIdentity" autocomplete="username" placeholder="Your email or mobile"></label>
+          <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password"></label>
+          <button id="loginBtn" class="primary full">Log in <span>→</span></button>
+          <p class="tiny">Use the same browser and demo account you registered with.</p>
+        </div>
+        <p id="authMessage" class="message" role="status"></p>
+      </div>
+    </section>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">G</span><span>Gyaano</span></div>
+      <div class="side-label">MENU</div>
+      <button class="nav active" data-page="home">▦ <span>Dashboard</span></button>
+      <button class="nav" data-page="practice">◉ <span>Practice tests</span></button>
+      <button class="nav" data-page="courses">▤ <span>Explore courses</span></button>
+      <button class="nav" data-page="leaderboard">♜ <span>Leaderboard</span></button>
+      <button class="nav" data-page="daily">✦ <span>Daily learning</span></button>
+      <div class="sidebar-bottom"><div class="user-mini"><div class="avatar" id="sideAvatar">S</div><div><b id="sideName">Student</b><small>Student account</small></div></div><button id="logoutBtn" class="logout">Log out ↗</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="mobile-brand brand"><span class="brand-mark">G</span> Gyaano</span><span class="date-label" id="todayLabel"></span></div><div class="top-actions"><button class="icon-btn" title="Notifications">♧</button><div class="avatar" id="topAvatar">S</div></div></header>
+      <div class="content">
+        <section id="announcement" class="announcement hidden"><span class="announce-icon">!</span><div><b>Announcement</b><p id="announcementText"></p></div></section>
+        <section id="page-home" class="page">
+          <div class="welcome"><div><span class="eyebrow">STUDENT DASHBOARD</span><h1>Good to see you, <span id="welcomeName">Student</span> 👋</h1><p class="muted">Small steps every day lead to big results.</p></div><button class="primary" data-goto="practice">Start a test →</button></div>
+          <div class="stats"><article class="stat"><span class="stat-icon blue">◎</span><div><small>Tests completed</small><strong id="testsCount">0</strong></div></article><article class="stat"><span class="stat-icon green">✓</span><div><small>Correct answers</small><strong id="correctCount">0</strong></div></article><article class="stat"><span class="stat-icon amber">％</span><div><small>Accuracy</small><strong id="accuracyCount">0%</strong></div></article></div>
+          <div class="section-head"><div><h2>Your selected course</h2><p class="muted">Pick up your preparation from here.</p></div><button class="text-btn" data-goto="courses">Explore all courses →</button></div>
+          <div id="selectedCourseCard" class="feature-course"></div>
+          <div class="section-head"><div><h2>Explore other courses</h2><p class="muted">More paths to your next opportunity.</p></div></div><div id="courseGrid" class="course-grid"></div>
+          <div class="section-head"><div><h2>Daily information</h2><p class="muted">A quick learning prompt for today.</p></div><button class="text-btn" data-goto="daily">View all →</button></div><div class="daily-card"><span class="daily-tag">TODAY'S GK</span><h3>Which is the largest state in India by area?</h3><p class="muted">Try answering before checking the explanation in Daily Learning.</p></div>
+        </section>
+        <section id="page-practice" class="page hidden"><div class="page-heading"><span class="eyebrow">TEST CENTRE</span><h1>Build your practice test</h1><p class="muted">Choose a course, difficulty and test length.</p></div>
+          <div class="builder-card"><div class="form-grid"><label>Course<select id="testCourse"></select></label><label>Subject<select id="testSubject"><option>General Knowledge</option><option>Mathematics</option><option>Reasoning</option><option>English</option><option>General Science</option><option>Current Affairs</option></select></label><label>Difficulty<select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label><label>Number of questions<select id="questionCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label><label>Time limit<select id="timeLimit"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label><label>Marks per question<select id="marks"><option value="1" selected>1 mark</option><option value="2">2 marks</option><option value="3">3 marks</option></select></label></div><button id="startTest" class="primary">Start test →</button><p class="tiny">Demo question bank is intentionally small. Add verified questions from the Admin panel before launch.</p></div>
+          <div id="testArea" class="test-area hidden"></div>
+        </section>
+        <section id="page-courses" class="page hidden"><div class="page-heading"><span class="eyebrow">LEARN YOUR WAY</span><h1>Explore courses</h1><p class="muted">Choose the exam you are preparing for.</p></div><div id="allCourses" class="course-grid"></div></section>
+        <section id="page-leaderboard" class="page hidden"><div class="page-heading"><span class="eyebrow">WEEKLY PERFORMANCE</span><h1>Leaderboard</h1><p class="muted">Rankings are based on correct answers in this demo.</p></div><div class="table-card"><div class="table-title"><h3>This week's top learners</h3><span class="pill">WEEKLY</span></div><div id="leaderRows"></div></div><div class="table-card detail-card"><h3>Your performance breakdown</h3><div class="breakdown"><div><span class="dot easy"></span>Easy <b id="easyTotal">0</b></div><div><span class="dot medium"></span>Medium <b id="mediumTotal">0</b></div><div><span class="dot hard"></span>Hard <b id="hardTotal">0</b></div><div><span class="dot wrong"></span>Wrong <b id="wrongTotal">0</b></div></div></div></section>
+        <section id="page-daily" class="page hidden"><div class="page-heading"><span class="eyebrow">DAILY LEARNING</span><h1>Learn something today</h1><p class="muted">A small daily revision habit makes a difference.</p></div><div class="daily-card"><span class="daily-tag">GENERAL KNOWLEDGE</span><h2>Which is the largest state in India by area?</h2><button id="revealDaily" class="secondary">Reveal answer</button><p id="dailyAnswer" class="hidden answer-reveal"><b>Rajasthan.</b> It is the largest Indian state by area.</p></div><div class="daily-card"><span class="daily-tag">STUDY TIP</span><h2>Use active recall</h2><p class="muted">After reading a topic, close your notes and try to explain the key points from memory. Review what you missed.</p></div></section>
+      </div>
+    </main>
+    <button id="gyaanoToggle" class="gyaano-fab">✦ <span>Ask Gyaano</span></button>
+    <aside id="chatPanel" class="chat-panel hidden"><div class="chat-head"><div><b>✦ Gyaano Assistant</b><small>Your study companion</small></div><button id="closeChat">×</button></div><div id="chatMessages" class="chat-messages"><div class="bot-bubble">Hello! I can help explain a question or suggest a study approach. AI answers need an API connection; this demo gives basic study guidance.</div></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask a study question..." required><button>↑</button></form></aside>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
